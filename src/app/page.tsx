@@ -1,11 +1,6 @@
 import { Award, Users, Heart } from "lucide-react";
 import Link from "next/link";
-
-const memberships = [
-  { name: "Haus 4 Monthly", classes: "4", classLabel: "classes per billing month", price: "$139" },
-  { name: "Haus 8 Monthly", classes: "8", classLabel: "classes per billing month", price: "$239" },
-  { name: "Haus Unlimited Monthly", classes: "∞", classLabel: "1 class per day", price: "$339" },
-];
+import HomePackages from "@/components/HomePackages";
 
 const featuredClasses = [
   {
@@ -92,38 +87,7 @@ export default function Home() {
           <h2 className="font-heading text-4xl md:text-5xl text-center mb-4 text-[#1A1410]">
             Start Your Journey
           </h2>
-          <p className="font-heading text-lg text-center italic text-[#A48D78] mb-12">
-            Memberships to match where you are right now.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {memberships.map((m) => (
-              <div
-                key={m.name}
-                className="bg-white rounded-2xl overflow-hidden border-2 border-[#82614A] flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="px-6 py-5 bg-[#82614A]">
-                  <p className="font-heading text-xl text-white leading-tight">{m.name}</p>
-                  <p className="font-heading text-xs text-white/75 mt-0.5">Monthly</p>
-                </div>
-                <div className="px-6 py-6 flex flex-col flex-1">
-                  <div className="mb-4 pb-4 border-b border-[#EDE7DF]">
-                    <span className="font-heading text-4xl text-[#82614A]">{m.classes}</span>
-                    <p className="font-heading text-xs text-[#9b9b9b] uppercase tracking-wide mt-0.5">{m.classLabel}</p>
-                  </div>
-                  <div className="mb-6">
-                    <p className="font-heading text-3xl text-[#1A1410]">{m.price}</p>
-                    <p className="font-heading text-xs text-[#A48D78]">per month + HST</p>
-                  </div>
-                  <Link
-                    href="/pricing"
-                    className="mt-auto block w-full py-3 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
-                  >
-                    View Pricing
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <HomePackages />
 
         </div>
       </section>
