@@ -1,17 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { endOfMonthLabel } from "@/lib/dates";
 
 function BookNow() {
-  const introOffers = [
-    {
-      name: "The Haus Intro",
-      price: "$40",
-      description: `2 visits, valid 10 days · Available until ${endOfMonthLabel()}`,
-    },
-  ];
-
   return (
     <div className="w-full">
       {/* Page Header */}
@@ -23,33 +14,6 @@ function BookNow() {
           <p className="font-heading text-xl md:text-2xl text-white/90 max-w-3xl mx-auto italic">
             Reserve your spot in our next class.
           </p>
-        </div>
-      </section>
-
-      {/* New to Pilates Haus Reminder */}
-      <section className="py-12 bg-[#D9D2C6]">
-        <div className="max-w-[1440px] mx-auto px-6">
-          <h2 className="font-heading text-2xl text-center mb-8 text-[#1A1410]">
-            New to Pilates Haus?
-          </h2>
-          <div className="grid grid-cols-1 gap-6 max-w-sm mx-auto">
-            {introOffers.map((offer, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition"
-              >
-                <h3 className="font-heading text-xl mb-2 text-[#1A1410]">
-                  {offer.name}
-                </h3>
-                <div className="font-heading text-4xl mb-2 text-[#82614A]">
-                  {offer.price}
-                </div>
-                <p className="font-heading text-sm text-[#1A1410]">
-                  {offer.description}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -4,79 +4,66 @@ import Link from "next/link";
 import Script from "next/script";
 import { Layers, Package } from "lucide-react";
 import { useState } from "react";
-import { endOfMonthLabel } from "@/lib/dates";
 
 type Tab = "packages" | "classPacks";
 
 const packagePlans = [
   {
-    name: "The Haus Intro",
-    duration: "10 Days",
-    classes: 2,
-    classLabel: "classes · 1 per day",
-    price: "$40",
-    priceSub: "introductory rate",
-    badge: "New Clients Only",
-    limited: true,
-  },
-  {
-    name: "The Haus Unlimited",
+    name: "Haus 4 Monthly",
     duration: "Monthly",
-    classes: 30,
-    classLabel: "classes per month · 1 per day",
-    price: "$199",
-    priceSub: "unlimited access",
+    classes: 4 as number | null,
+    classLabel: "classes per billing month",
+    price: "$139",
+    priceSub: "per month + HST",
     badge: null,
-    limited: true,
   },
   {
-    name: "The Haus Flow",
-    duration: "14 Days",
-    classes: 4,
-    classLabel: "classes · 1 per day",
-    price: "$89",
-    priceSub: "$22.25 per class",
-    badge: "Most Popular",
-    limited: false,
+    name: "Haus 8 Monthly",
+    duration: "Monthly",
+    classes: 8 as number | null,
+    classLabel: "classes per billing month",
+    price: "$239",
+    priceSub: "per month + HST",
+    badge: null,
+  },
+  {
+    name: "Haus Unlimited Monthly",
+    duration: "Monthly",
+    classes: null as number | null,
+    classLabel: "1 class per day",
+    price: "$339",
+    priceSub: "per month + HST",
+    badge: null,
   },
 ];
 
 const classPackPlans = [
   {
-    name: "5 Class Pack",
-    duration: "3 Months",
-    classes: 5,
-    classLabel: "classes per 3 months",
-    price: "$180",
-    priceSub: "$36 per class",
+    name: "3 Class Pack",
+    duration: "2 Months",
+    classes: 3,
+    classLabel: "visits over 2 months",
+    price: "$110",
+    priceSub: "+ HST",
     badge: null,
   },
   {
     name: "10 Class Pack",
-    duration: "6 Months",
+    duration: "5 Months",
     classes: 10,
-    classLabel: "classes per 6 months",
+    classLabel: "visits over 5 months",
     price: "$320",
-    priceSub: "$32 per class",
+    priceSub: "+ HST",
     badge: null,
   },
   {
-    name: "20 Class Pack",
-    duration: "6 Months",
-    classes: 20,
-    classLabel: "classes per 6 months",
-    price: "$600",
-    priceSub: "$30 per class",
+    name: "Single Reformer Class",
+    duration: "Drop-in",
+    classes: 1,
+    classLabel: "class",
+    price: "$40",
+    priceSub: "+ HST",
     badge: null,
-  },
-  {
-    name: "50 Class Pack",
-    duration: "1 Year",
-    classes: 50,
-    classLabel: "classes per year",
-    price: "$1,350",
-    priceSub: "$27 per class",
-    badge: "Best Value",
   },
 ];
 
@@ -115,8 +102,8 @@ export default function PricingPage() {
                 style={activeTab === "packages" ? { backgroundColor: "#82614A" } : {}}
               >
                 <Layers className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">Haus Packages</span>
-                <span className="sm:hidden">Packages</span>
+                <span className="hidden sm:inline">Memberships</span>
+                <span className="sm:hidden">Memberships</span>
               </button>
               <button
                 onClick={() => setActiveTab("classPacks")}
@@ -139,17 +126,17 @@ export default function PricingPage() {
             <div>
               <div className="text-center mb-10">
                 <div className="inline-block px-4 py-1 rounded-full mb-4 font-heading text-white text-sm bg-[#82614A]">
-                  Haus Packages
+                  Memberships
                 </div>
                 <h2 className="font-heading text-4xl md:text-5xl text-[#1A1410] mb-3">
                   Find Your Rhythm
                 </h2>
                 <p className="font-heading text-lg text-[#A48D78] italic max-w-xl mx-auto">
-                  Flexible packages for every stage of your Pilates journey.
+                  Monthly memberships for every stage of your Pilates journey.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {packagePlans.map((plan, index) => (
                   <div
                     key={index}
@@ -192,25 +179,23 @@ export default function PricingPage() {
                         </p>
                       </div>
 
-                      {plan.limited && (
-                        <p className="font-heading text-[11px] mb-4 text-[#82614A]">
-                          ⏳ Available until {endOfMonthLabel()}
-                        </p>
-                      )}
-
-                      <Link
-                        href="/book-now"
+                      <button
+                        onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
                         className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
                       >
                         Purchase
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 ))}
               </div>
 
+              <p className="font-heading text-center text-[#6b6b6b] mt-8 text-xs leading-relaxed max-w-4xl mx-auto">
+                All three memberships are subject to recurring dues agreement signed by members and begin as a 60-day program, and will automatically renew and continue on a month-to-month basis, provided that you may cancel after your initial 60-days recurring dues term by providing us with no less than 30 days advance written notice either in person or by email. Unused Haus 4 and Haus 8 credits expire at the end of each billing month. Existing late cancellation and no-show fees apply.
+              </p>
+
               <p className="font-heading text-center text-[#A48D78] mt-8 text-sm">
-                All packages can be purchased online or at the studio. Questions?{" "}
+                All prices are plus HST. Memberships and packs can be purchased online or at the studio. Questions?{" "}
                 <a href="mailto:info@pilateshaus.ca" className="underline hover:text-[#82614A]">
                   info@pilateshaus.ca
                 </a>
@@ -233,7 +218,7 @@ export default function PricingPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {classPackPlans.map((plan, index) => (
                   <div
                     key={index}
@@ -276,19 +261,19 @@ export default function PricingPage() {
                         </p>
                       </div>
 
-                      <Link
-                        href="/book-now"
+                      <button
+                        onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
                         className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
                       >
                         Purchase
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 ))}
               </div>
 
               <p className="font-heading text-center text-[#A48D78] mt-8 text-sm">
-                All class packs can be purchased online or at the studio. Questions?{" "}
+                All prices are plus HST. Class packs can be purchased online or at the studio. Questions?{" "}
                 <a href="mailto:info@pilateshaus.ca" className="underline hover:text-[#82614A]">
                   info@pilateshaus.ca
                 </a>
