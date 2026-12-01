@@ -17,6 +17,7 @@ type Plan = {
   priceSub: string;
   badge: string | null;
   note?: string;
+  href?: string; // direct WellnessLiving checkout link
 };
 
 const packagePlans: Plan[] = [
@@ -28,6 +29,7 @@ const packagePlans: Plan[] = [
     price: "$139",
     priceSub: "per month + HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390752&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
   {
     name: "Haus 8 Monthly",
@@ -37,6 +39,7 @@ const packagePlans: Plan[] = [
     price: "$239",
     priceSub: "per month + HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390750&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
   {
     name: "Haus Unlimited Monthly",
@@ -46,6 +49,7 @@ const packagePlans: Plan[] = [
     price: "$339",
     priceSub: "per month + HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390746&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
 ];
 
@@ -58,6 +62,7 @@ const classPackPlans: Plan[] = [
     price: "$110",
     priceSub: "+ HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390757&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
   {
     name: "10 Class Pack",
@@ -67,6 +72,7 @@ const classPackPlans: Plan[] = [
     price: "$320",
     priceSub: "+ HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390756&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
   {
     name: "Single Reformer Class",
@@ -76,6 +82,7 @@ const classPackPlans: Plan[] = [
     price: "$40",
     priceSub: "+ HST",
     badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390759&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
 ];
 
@@ -213,12 +220,23 @@ export default function PricingPage() {
                         <p className="font-heading text-[11px] mb-4 text-[#82614A]">⏳ {plan.note}</p>
                       )}
 
-                      <button
-                        onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
-                        className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
-                      >
-                        Purchase
-                      </button>
+                      {plan.href ? (
+                        <a
+                          href={plan.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
+                        >
+                          Purchase
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
+                          className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
+                        >
+                          Purchase
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -301,12 +319,23 @@ export default function PricingPage() {
                         <p className="font-heading text-[11px] mb-4 text-[#82614A]">⏳ {plan.note}</p>
                       )}
 
-                      <button
-                        onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
-                        className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
-                      >
-                        Purchase
-                      </button>
+                      {plan.href ? (
+                        <a
+                          href={plan.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
+                        >
+                          Purchase
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => document.getElementById("packages-store")?.scrollIntoView({ behavior: "smooth" })}
+                          className="mt-auto block w-full py-2.5 rounded-full font-heading text-sm text-center text-white bg-[#82614A] hover:bg-[#6d5038] transition"
+                        >
+                          Purchase
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
