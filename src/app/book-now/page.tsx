@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import BookNowIntro from "@/components/BookNowIntro";
 
 function BookNow() {
   return (
@@ -17,8 +16,6 @@ function BookNow() {
           </p>
         </div>
       </section>
-
-      <BookNowIntro />
 
       {/* Booking Widget */}
       <section className="py-20 bg-[#F5F2EC]">

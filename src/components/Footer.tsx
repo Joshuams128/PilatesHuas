@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Instagram } from "lucide-react";
+import { CurrentYear } from "@/components/CurrentYear";
 
 export function Footer() {
   return (
@@ -77,7 +78,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-6 border-t border-[#A48D78]">
           <p className="font-heading text-sm text-center">
-            © 2025 Pilates Haus Studio. All rights reserved.
+            © <CurrentYear /> Pilates Haus Studio. All rights reserved.
           </p>
         </div>
       </div>

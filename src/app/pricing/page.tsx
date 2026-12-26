@@ -4,7 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { Layers, Package } from "lucide-react";
 import { useState } from "react";
-import { useNewPricingLive } from "@/lib/launch";
+import { usePricingPhase, type PricingPhase } from "@/lib/launch";
 
 type Tab = "packages" | "classPacks";
 
@@ -17,17 +17,19 @@ type Plan = {
   priceSub: string;
   badge: string | null;
   note?: string;
+  details?: string;
   href?: string; // direct WellnessLiving checkout link
 };
 
-const packagePlans: Plan[] = [
+// ── 2026 packages: shown until 12:00 AM Jan 1, 2027 ──
+const packagePlans2026: Plan[] = [
   {
     name: "Haus 4 Monthly",
     duration: "Monthly",
     classes: 4,
     classLabel: "classes per billing month",
     price: "$139",
-    priceSub: "per month + HST",
+    priceSub: "per month",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390752&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
@@ -37,7 +39,7 @@ const packagePlans: Plan[] = [
     classes: 8,
     classLabel: "classes per billing month",
     price: "$239",
-    priceSub: "per month + HST",
+    priceSub: "per month",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390750&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
@@ -47,20 +49,20 @@ const packagePlans: Plan[] = [
     classes: null,
     classLabel: "1 class per day",
     price: "$339",
-    priceSub: "per month + HST",
+    priceSub: "per month",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390746&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
 ];
 
-const classPackPlans: Plan[] = [
+const classPackPlans2026: Plan[] = [
   {
     name: "3 Class Pack",
     duration: "2 Months",
     classes: 3,
     classLabel: "visits over 2 months",
     price: "$110",
-    priceSub: "+ HST",
+    priceSub: "",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390757&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
@@ -70,7 +72,7 @@ const classPackPlans: Plan[] = [
     classes: 10,
     classLabel: "visits over 5 months",
     price: "$320",
-    priceSub: "+ HST",
+    priceSub: "",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390756&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
@@ -80,31 +82,140 @@ const classPackPlans: Plan[] = [
     classes: 1,
     classLabel: "class",
     price: "$40",
-    priceSub: "+ HST",
+    priceSub: "",
     badge: null,
     href: "https://app.wellnessliving.com/rs/catalog-payment.html?k_id=4390759&sid_purchase_item=promotion&id_sale=1&k_business=729865",
   },
 ];
 
-// Shown until the new pricing goes live (Dec 1).
-const oldPackagePlans: Plan[] = [
-  { name: "The Haus Intro", duration: "10 Days", classes: 2, classLabel: "classes · 1 per day", price: "$40", priceSub: "introductory rate", badge: "New Clients Only", note: "Available until November 30" },
-  { name: "The Haus Unlimited", duration: "Monthly", classes: 30, classLabel: "classes per month · 1 per day", price: "$199", priceSub: "unlimited access", badge: null, note: "Available until November 30" },
-  { name: "The Haus Flow", duration: "14 Days", classes: 4, classLabel: "classes · 1 per day", price: "$89", priceSub: "$22.25 per class", badge: "Most Popular" },
+// ── Boxing Week offers: shown until 11:55 PM Dec 31, 2026 ──
+const foundingUnlimited: Plan = {
+  name: "Founding Unlimited",
+  duration: "Monthly",
+  classes: null,
+  classLabel: "1 class per day",
+  price: "$260",
+  priceSub: "per month · regular $279",
+  badge: "Only 30 Spots",
+  details:
+    "Price locked in through Dec 31, 2027. Only 30 spots. One class a day. Pay only for the days left in December when you join, then $260 on the 1st of every month.",
+  note: "Available until December 31",
+  href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412138",
+};
+
+const boxingWeekPack: Plan = {
+  name: "Boxing Week 10 Class Pack",
+  duration: "2 Months",
+  classes: 10,
+  classLabel: "classes · valid 2 months",
+  price: "$299",
+  priceSub: "regular $350",
+  badge: "Boxing Week",
+  note: "Available until December 31",
+  href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412150",
+};
+
+// ── 2027 packages: shown from 12:00 AM Jan 1, 2027 ──
+const packagePlans2027: Plan[] = [
+  {
+    name: "Haus 4",
+    duration: "Monthly",
+    classes: 4,
+    classLabel: "classes per billing month",
+    price: "$130",
+    priceSub: "per month",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412143",
+  },
+  {
+    name: "Haus 8",
+    duration: "Monthly",
+    classes: 8,
+    classLabel: "classes per billing month",
+    price: "$225",
+    priceSub: "per month",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412147",
+  },
+  {
+    name: "Haus Unlimited",
+    duration: "Monthly",
+    classes: null,
+    classLabel: "1 class per day",
+    price: "$279",
+    priceSub: "per month",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412131",
+  },
 ];
 
-const oldClassPackPlans: Plan[] = [
-  { name: "5 Class Pack", duration: "3 Months", classes: 5, classLabel: "classes per 3 months", price: "$180", priceSub: "$36 per class", badge: null },
-  { name: "10 Class Pack", duration: "6 Months", classes: 10, classLabel: "classes per 6 months", price: "$320", priceSub: "$32 per class", badge: null },
-  { name: "20 Class Pack", duration: "6 Months", classes: 20, classLabel: "classes per 6 months", price: "$600", priceSub: "$30 per class", badge: null },
-  { name: "50 Class Pack", duration: "1 Year", classes: 50, classLabel: "classes per year", price: "$1,350", priceSub: "$27 per class", badge: "Best Value" },
+// Shown from 12:00 AM Jan 1 until 11:55 PM Jan 31, 2027.
+const newYearIntro: Plan = {
+  name: "New Year, New Haus Intro",
+  duration: "2 Weeks",
+  classes: null,
+  classLabel: "2 weeks unlimited · 1 class per day",
+  price: "$99",
+  priceSub: "2 weeks unlimited",
+  badge: "New Clients Only",
+  details: "New clients only. One class a day, starting from your first class.",
+  note: "Available until January 31",
+  href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412159",
+};
+
+const classPackPlans2027: Plan[] = [
+  {
+    name: "5 Class Pack",
+    duration: "2 Months",
+    classes: 5,
+    classLabel: "classes · valid 2 months",
+    price: "$180",
+    priceSub: "",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412153",
+  },
+  {
+    name: "10 Class Pack",
+    duration: "3 Months",
+    classes: 10,
+    classLabel: "classes · valid 3 months",
+    price: "$350",
+    priceSub: "",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4412149",
+  },
+  {
+    name: "Single Reformer Class",
+    duration: "Drop-in",
+    classes: 1,
+    classLabel: "class",
+    price: "$40",
+    priceSub: "",
+    badge: null,
+    href: "https://app.wellnessliving.com/rs/catalog-view.html?k_business=729865&id_sale=1&k_id=4390759",
+  },
 ];
+
+function plansFor(phase: PricingPhase | null): { packages: Plan[]; classPacks: Plan[] } {
+  // Before the browser has checked the time, lay out the current set (hidden) to hold the space.
+  if (!phase) phase = { boxingWeek: true, newYear: false, newYearIntro: false };
+  if (phase.newYear) {
+    return {
+      packages: phase.newYearIntro ? [newYearIntro, ...packagePlans2027] : packagePlans2027,
+      classPacks: classPackPlans2027,
+    };
+  }
+  return {
+    packages: phase.boxingWeek ? [foundingUnlimited, ...packagePlans2026] : packagePlans2026,
+    classPacks: phase.boxingWeek ? [boxingWeekPack, ...classPackPlans2026] : classPackPlans2026,
+  };
+}
 
 export default function PricingPage() {
   const [activeTab, setActiveTab] = useState<Tab>("packages");
-  const live = useNewPricingLive();
-  const packages = live ? packagePlans : oldPackagePlans;
-  const classPacks = live ? classPackPlans : oldClassPackPlans;
+  const phase = usePricingPhase();
+  const live = phase !== null;
+  const { packages, classPacks } = plansFor(phase);
   const hst = live ? "All prices are plus HST. " : "";
 
   return (
@@ -173,7 +284,7 @@ export default function PricingPage() {
                 </p>
               </div>
 
-              <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 ${live === null ? "invisible" : ""}`}>
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${packages.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-5 ${live ? "" : "invisible"}`}>
                 {packages.map((plan, index) => (
                   <div
                     key={index}
@@ -209,12 +320,17 @@ export default function PricingPage() {
 
                       <div className="mb-5">
                         <p className="font-heading text-3xl text-[#1A1410]">
-                          {plan.price}
+                          {plan.price}{" "}
+                          <span className="text-base text-[#A48D78]">+ HST</span>
                         </p>
                         <p className="font-heading text-xs text-[#A48D78]">
                           {plan.priceSub}
                         </p>
                       </div>
+
+                      {plan.details && (
+                        <p className="font-heading text-xs mb-3 text-[#6b6b6b] leading-relaxed">{plan.details}</p>
+                      )}
 
                       {plan.note && (
                         <p className="font-heading text-[11px] mb-4 text-[#82614A]">⏳ {plan.note}</p>
@@ -244,7 +360,9 @@ export default function PricingPage() {
 
               {live && (
                 <p className="font-heading text-center text-[#6b6b6b] mt-8 text-xs leading-relaxed max-w-4xl mx-auto">
-                  All three memberships are subject to recurring dues agreement signed by members and begin as a 60-day program, and will automatically renew and continue on a month-to-month basis, provided that you may cancel after your initial 60-days recurring dues term by providing us with no less than 30 days advance written notice either in person or by email. Unused Haus 4 and Haus 8 credits expire at the end of each billing month. Existing late cancellation and no-show fees apply.
+                  {phase?.newYear
+                    ? "All memberships begin with a 60-day commitment, then renew automatically month to month. After the first 60 days, you may cancel with at least 30 days' written notice, in person or by email. Unused Haus 4 and Haus 8 classes expire at the end of each billing month. Freezes are available. Late cancellation and no-show fees apply."
+                    : "All three memberships are subject to recurring dues agreement signed by members and begin as a 60-day program, and will automatically renew and continue on a month-to-month basis, provided that you may cancel after your initial 60-days recurring dues term by providing us with no less than 30 days advance written notice either in person or by email. Unused Haus 4 and Haus 8 credits expire at the end of each billing month. Existing late cancellation and no-show fees apply."}
                 </p>
               )}
 
@@ -272,7 +390,7 @@ export default function PricingPage() {
                 </p>
               </div>
 
-              <div className={`grid grid-cols-1 sm:grid-cols-2 ${classPacks.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-6 ${live === null ? "invisible" : ""}`}>
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${classPacks.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-6 ${live ? "" : "invisible"}`}>
                 {classPacks.map((plan, index) => (
                   <div
                     key={index}
@@ -308,12 +426,17 @@ export default function PricingPage() {
 
                       <div className="mb-5">
                         <p className="font-heading text-3xl text-[#1A1410]">
-                          {plan.price}
+                          {plan.price}{" "}
+                          <span className="text-base text-[#A48D78]">+ HST</span>
                         </p>
                         <p className="font-heading text-xs text-[#A48D78]">
                           {plan.priceSub}
                         </p>
                       </div>
+
+                      {plan.details && (
+                        <p className="font-heading text-xs mb-3 text-[#6b6b6b] leading-relaxed">{plan.details}</p>
+                      )}
 
                       {plan.note && (
                         <p className="font-heading text-[11px] mb-4 text-[#82614A]">⏳ {plan.note}</p>
